@@ -1,0 +1,22 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Dialog id="editTravelDialog" title="Edit Travel" contentWidth="32rem" draggable="true" resizable="true">
+        <content>
+            <VBox id="editPanel" class="sapUiSmallMargin">
+                <Label text="Description" labelFor="editTravelDescriptionInput" />
+                <Input id="editTravelDescriptionInput" value="{description}" maxLength="160" />
+
+                <Label text="Destination" labelFor="editTravelDestinationInput" />
+                <Input id="editTravelDestinationInput" value="{destination}" maxLength="90" />
+
+                <Label text="Total price" labelFor="editTravelPriceInput" />
+                <Input id="editTravelPriceInput" value="{totalPrice}" type="Number" />
+            </VBox>
+        </content>
+        <beginButton>
+            <Button id="saveTravelEditButton" text="Save" type="Emphasized" press=".onSaveTravelEdit" />
+        </beginButton>
+        <endButton>
+            <Button id="cancelTravelEditButton" text="Cancel" press=".onCancelTravelEdit" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

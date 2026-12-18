@@ -1,0 +1,53 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Dialog id="createTravelDialog" title="New Travel" contentWidth="32rem" draggable="true" resizable="true">
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <Label text="Travel number" labelFor="travelNumberInput" />
+                <Input id="travelNumberInput" value="{form>/travelNumber}" maxLength="15" />
+
+                <Label text="Description" labelFor="descriptionInput" />
+                <TextArea id="descriptionInput" value="{form>/description}" maxLength="160" rows="2" />
+
+                <Label text="Destination" labelFor="destinationInput" />
+                <Input id="destinationInput" value="{form>/destination}" maxLength="90" />
+
+                <Label text="Start date" labelFor="startDatePicker" />
+                <DatePicker id="startDatePicker" value="{form>/startDate}" valueFormat="yyyy-MM-dd" displayFormat="medium" />
+
+                <Label text="End date" labelFor="endDatePicker" />
+                <DatePicker id="endDatePicker" value="{form>/endDate}" valueFormat="yyyy-MM-dd" displayFormat="medium" />
+
+                <Label text="Total price" labelFor="totalPriceInput" />
+                <Input id="totalPriceInput" value="{form>/totalPrice}" type="Number" />
+
+                <Label text="Currency" labelFor="currencyInput" />
+                <Input id="currencyInput" value="{form>/currency}" maxLength="3" />
+
+                <Label text="Status" labelFor="travelStatusSelect" />
+                <Select id="travelStatusSelect" selectedKey="{form>/status}">
+                    <items>
+                        <core:Item key="Open" text="Open" />
+                        <core:Item key="Confirmed" text="Confirmed" />
+                        <core:Item key="Cancelled" text="Cancelled" />
+                    </items>
+                </Select>
+
+                <Label text="Customer (optional)" labelFor="customerSelect" />
+                <Select id="customerSelect" selectedKey="{form>/customer_ID}" forceSelection="false" items="{/Customers}">
+                    <core:Item key="{ID}" text="{customerNo} — {name}" />
+                </Select>
+
+                <Label text="Agency (optional)" labelFor="agencySelect" />
+                <Select id="agencySelect" selectedKey="{form>/agency_ID}" forceSelection="false" items="{/Agencies}">
+                    <core:Item key="{ID}" text="{agencyNo} — {name}" />
+                </Select>
+            </VBox>
+        </content>
+        <beginButton>
+            <Button text="Create" type="Emphasized" press=".onSubmitCreate" />
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" press=".onCancelCreate" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

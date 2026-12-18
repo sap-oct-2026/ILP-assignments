@@ -1,0 +1,24 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Dialog id="editBookingDialog" title="Edit Booking" contentWidth="28rem" draggable="true" resizable="true">
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <Label text="Amount" labelFor="editBookingAmountInput" />
+                <Input id="editBookingAmountInput" value="{bookingEditForm>/amount}" type="Number" />
+
+                <Label text="Status" labelFor="editBookingStatusSelect" />
+                <Select id="editBookingStatusSelect" selectedKey="{bookingEditForm>/status}">
+                    <items>
+                        <core:Item key="Reserved" text="Reserved" />
+                        <core:Item key="Cancelled" text="Cancelled" />
+                    </items>
+                </Select>
+            </VBox>
+        </content>
+        <beginButton>
+            <Button text="Save" type="Emphasized" press=".onSaveEditBooking" />
+        </beginButton>
+        <endButton>
+            <Button text="Cancel" press=".onCancelEditBooking" />
+        </endButton>
+    </Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,55 @@
+<mvc:View controllerName="project2.travelserviceclient.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="pageMain" title="{i18n>title}">
+    <headerContent>
+      <!-- "New Travel" button (will be wired in Milestone 2) -->
+      <Button text="New Travel" type="Emphasized" press=".onCreateTravel" />
+    </headerContent>
+
+    <subHeader>
+      <Toolbar>
+        <SearchField id="searchField" placeholder="Search destination..." width="200px" liveChange=".onSearch" />
+        <Select id="statusFilter" change=".onFilterStatus">
+          <items>
+            <core:Item xmlns:core="sap.ui.core" key="All" text="Status: All" />
+            <core:Item xmlns:core="sap.ui.core" key="Open" text="Open" />
+            <core:Item xmlns:core="sap.ui.core" key="Confirmed" text="Confirmed" />
+            <core:Item xmlns:core="sap.ui.core" key="Cancelled" text="Cancelled" />
+          </items>
+        </Select>
+        <Select id="sortFilter" change=".onSort">
+          <items>
+            <core:Item xmlns:core="sap.ui.core" key="PriceAsc" text="Price: Low to High" />
+            <core:Item xmlns:core="sap.ui.core" key="PriceDesc" text="Price: High to Low" />
+            <core:Item xmlns:core="sap.ui.core" key="DateAsc" text="Date: Earliest First" />
+            <core:Item xmlns:core="sap.ui.core" key="DateDesc" text="Date: Latest First" />
+          </items>
+        </Select>
+      </Toolbar>
+    </subHeader>
+
+    <content>
+      <List
+        id="travelList"
+        items="{/Travels}"
+        mode="SingleSelectMaster"
+        selectionChange=".onTravelSelect"
+        noDataText="No travels found.">
+        <ObjectListItem
+          title="{travelNumber} — {destination}"
+          number="{totalPrice} {currency}"
+          numberUnit=" "
+          type="Navigation"
+          press=".onTravelPress">
+          <firstStatus>
+            <ObjectStatus text="{status}" state="{= ${status} === 'Open' ? 'Warning' : 'Success' }" />
+          </firstStatus>
+          <attributes>
+            <ObjectAttribute text="{startDate} – {endDate}" />
+          </attributes>
+        </ObjectListItem>
+      </List>
+    </content>
+    </Page>
+</mvc:View>

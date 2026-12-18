@@ -1,0 +1,105 @@
+<mvc:View controllerName="project2.travelserviceclient.controller.Detail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:uxap="sap.uxap"
+    xmlns:form="sap.ui.layout.form"
+    xmlns="sap.m">
+    <Page id="pageDetail" title="{i18n>title}">
+        <uxap:ObjectPageLayout id="objectPageLayout">
+
+        <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle>
+            <uxap:expandedHeading>
+                <Title text="{travelNumber} — {destination}" wrapping="true" />
+            </uxap:expandedHeading>
+            <uxap:actions>
+                <Button id="confirmTravelButton" text="Confirm Travel" type="Accept" press=".onConfirm" />
+                <Button id="editTravelButton" text="Edit" type="Emphasized" press=".onEditTravel" />
+                <Button id="deleteTravelButton" text="Delete" type="Reject" press=".onDelete" />
+            </uxap:actions>
+            </uxap:ObjectPageDynamicHeaderTitle>
+        </uxap:headerTitle>
+
+        <uxap:headerContent>
+            <VBox>
+            <Text text="{description}" />
+            <Text text="Status: {status}" />
+            <Text text="From {startDate} to {endDate}" />
+            <Text text="{totalPrice} {currency}" />
+            </VBox>
+        </uxap:headerContent>
+
+        <uxap:sections>
+
+            <!-- Customer (via expanded navigation "customer") -->
+            <uxap:ObjectPageSection title="Customer">
+                <uxap:subSections>
+                    <uxap:ObjectPageSubSection>
+                        <uxap:blocks>
+                            <VBox>
+                                <Label text="Customer No." />
+                                <Text text="{customer/customerNo}" />
+                                <Label text="Name" />
+                                <Text text="{customer/name}" />
+                                <Label text="Email" />
+                                <Text text="{customer/email}" />
+                                <Label text="Country" />
+                                <Text text="{customer/country}" />
+                            </VBox>
+                        </uxap:blocks>
+                    </uxap:ObjectPageSubSection>
+                </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <!-- Agency (via expanded navigation "agency") -->
+            <uxap:ObjectPageSection title="Agency">
+            <uxap:subSections>
+                <uxap:ObjectPageSubSection>
+                <uxap:blocks>
+                    <VBox>
+                        <Label text="Agency No." />
+                        <Text text="{agency/agencyNo}" />
+                        <Label text="Name" />
+                        <Text text="{agency/name}" />
+                        <Label text="City" />
+                        <Text text="{agency/city}" />
+                        <Label text="Phone" />
+                        <Text text="{agency/phone}" />
+                    </VBox>
+                </uxap:blocks>
+                </uxap:ObjectPageSubSection>
+            </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+            <!-- Bookings (via expanded navigation "bookings", a collection) -->
+            <uxap:ObjectPageSection title="Bookings">
+            <uxap:subSections>
+                <uxap:ObjectPageSubSection>
+                <uxap:blocks>
+                    <VBox>
+                        <Button text="New Booking" type="Emphasized" press=".onCreateBooking" />
+                        <List id="bookingList" items="{bookings}" noDataText="No bookings for this travel.">
+                            <CustomListItem>
+                                <HBox justifyContent="SpaceBetween" alignItems="Center" wrap="Wrap">
+                                    <VBox>
+                                        <Title text="{bookingNo} — {passenger}" />
+                                        <Text text="{serviceType} — {provider}" />
+                                        <Text text="{amount} {currency}" />
+                                        <ObjectStatus text="{status}" state="{= ${status} === 'Cancelled' ? 'Error' : 'Success' }" />
+                                    </VBox>
+                                    <HBox>
+                                        <Button text="Edit" press=".onEditBooking" />
+                                        <Button text="Delete" type="Reject" press=".onDeleteBooking" />
+                                    </HBox>
+                                </HBox>
+                            </CustomListItem>
+                        </List>
+                    </VBox>
+                </uxap:blocks>
+                </uxap:ObjectPageSubSection>
+            </uxap:subSections>
+            </uxap:ObjectPageSection>
+
+        </uxap:sections>
+        </uxap:ObjectPageLayout>
+    </Page>
+</mvc:View>
